@@ -1,0 +1,154 @@
+package de.webducer.ab06.zeiterfassung
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import de.webducer.ab06.zeiterfassung.ui.theme.ZeiterfassungTheme
+import java.time.LocalDate
+
+@Composable
+fun DetailScreen(
+    eintrag: Zeiteintrag,
+    onZurueck: () -> Unit,
+    onBearbeiten: () -> Unit,                                               // <1>
+    onLoeschen: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = eintrag.taetigkeit,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onZurueck) {
+                        Icon(
+                            painter = painterResource(
+                                R.drawable.baseline_arrow_back_24
+                            ),
+                            contentDescription = "Zurück"
+                        )
+                    }
+                },
+                actions = {                                                 // <2>
+                    IconButton(onClick = onBearbeiten) {
+                        Icon(
+                            painter = painterResource(R.drawable.baseline_edit_24),
+                            contentDescription = "Bearbeiten"
+                        )
+                    }
+                    LoeschenKnopf(
+                        taetigkeit = eintrag.taetigkeit,
+                        onLoeschen = onLoeschen
+                    )
+                }
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Angabe(bezeichnung = "Datum", wert = eintrag.von.alsDatum())
+            Angabe(bezeichnung = "Beginn", wert = eintrag.von.alsUhrzeit())
+            Angabe(bezeichnung = "Ende", wert = eintrag.bis.alsUhrzeit())
+            Angabe(bezeichnung = "Dauer", wert = eintrag.dauer.alsText())
+        }
+    }
+}
+
+/** Das Papierkorb-Symbol -- es löscht erst nach einer Rückfrage. */
+@Composable
+fun LoeschenKnopf(taetigkeit: String, onLoeschen: () -> Unit) {
+    var rueckfrage by rememberSaveable { mutableStateOf(false) }            // <3>
+
+    IconButton(onClick = { rueckfrage = true }) {
+        Icon(
+            painter = painterResource(R.drawable.baseline_delete_24),
+            contentDescription = "Löschen"
+        )
+    }
+
+    if (rueckfrage) {
+        AlertDialog(                                                        // <4>
+            onDismissRequest = { rueckfrage = false },
+            title = { Text("Eintrag löschen?") },
+            text = { Text("»$taetigkeit« wird endgültig gelöscht.") },      // <5>
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        rueckfrage = false
+                        onLoeschen()
+                    }
+                ) {
+                    Text("Löschen")                                         // <6>
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { rueckfrage = false }) {
+                    Text("Abbrechen")
+                }
+            }
+        )
+    }
+}
+
+@Composable
+fun Angabe(
+    bezeichnung: String,
+    wert: String,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = bezeichnung,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = wert,
+            style = MaterialTheme.typography.bodyLarge
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun DetailScreenPreview() {
+    val heute = LocalDate.now()
+    ZeiterfassungTheme {
+        DetailScreen(
+            eintrag = Zeiteintrag(
+                "Kundengespräch", heute.atTime(9, 0), heute.atTime(10, 30)
+            ),
+            onZurueck = {},
+            onBearbeiten = {},
+            onLoeschen = {}
+        )
+    }
+}

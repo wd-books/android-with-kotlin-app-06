@@ -1,0 +1,117 @@
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:locale="de">
+    <string name="app_name">Zeiterfassung</string>
+
+    <!-- Übersicht -->
+    <string name="heute">Heute</string>
+    <string name="erfasst">%1$s erfasst</string>
+    <!-- Anzahl der Einträge und ihre Dauer, etwa »4 h 0 min in 3 Einträgen erfasst« -->
+    <plurals name="erfasst_in_eintraegen">
+        <item quantity="one">%2$s in %1$d Eintrag erfasst</item>
+        <item quantity="other">%2$s in %1$d Einträgen erfasst</item>
+    </plurals>
+    <string name="tag_waehlen">Tag wählen</string>
+    <string name="statistik">Statistik</string>
+    <string name="teilen">Teilen</string>
+    <string name="erfassung_frage">Woran arbeitest du?</string>
+    <string name="starten">Starten</string>
+    <string name="stoppen">Stoppen</string>
+    <!-- Wird als Tätigkeit gespeichert, wenn das Feld leer bleibt -->
+    <string name="ohne_titel">Ohne Titel</string>
+    <string name="nachtragen_hinweis">Vergessen zu starten?
+        Nachtragen</string>
+    <string name="leer_heute">Noch nichts erfasst.
+        Starte oben deine erste Tätigkeit.</string>
+    <string name="leer_tag">An diesem Tag ist nichts erfasst.</string>
+    <!-- Zwei Uhrzeiten oder zwei Tage, etwa »09:00 bis 10:30« -->
+    <string name="von_bis">%1$s bis %2$s</string>
+    <!-- Rechts neben der Liste, solange kein Eintrag gewählt ist -->
+    <string name="detail_platzhalter">Wähle links einen Eintrag.</string>
+    <string name="einstellungen">Einstellungen</string>
+    <string name="feiertage_fehler">Feiertage konnten nicht geladen
+        werden.</string>
+    <string name="erneut_versuchen">Erneut versuchen</string>
+
+    <!-- Detail und Formular -->
+    <string name="zurueck">Zurück</string>
+    <string name="bearbeiten">Bearbeiten</string>
+    <string name="loeschen">Löschen</string>
+    <string name="loeschen_titel">Eintrag löschen?</string>
+    <string name="loeschen_text">»%1$s« wird endgültig gelöscht.</string>
+    <string name="abbrechen">Abbrechen</string>
+    <string name="speichern">Speichern</string>
+    <string name="ok">OK</string>
+    <string name="bearbeiten_titel">Eintrag bearbeiten</string>
+    <string name="nachtragen_titel">Eintrag nachtragen</string>
+    <string name="taetigkeit">Tätigkeit</string>
+    <string name="taetigkeit_fehlt">Woran hast du gearbeitet?</string>
+    <string name="datum">Datum</string>
+    <string name="beginn">Beginn</string>
+    <string name="ende">Ende</string>
+    <string name="dauer">Dauer</string>
+    <string name="dauer_folgetag">%1$s (bis zum nächsten Tag)</string>
+    <string name="foto_zum_eintrag">Foto zum Eintrag</string>
+    <!-- Im Detail, mit der Tätigkeit -->
+    <string name="foto_zu">Foto zu »%1$s«</string>
+    <string name="foto_aufnehmen">Foto aufnehmen</string>
+    <string name="aus_der_galerie">Aus der Galerie</string>
+    <string name="foto_entfernen">Entfernen</string>
+
+    <!-- Dauer, etwa »1 h 30 min« -->
+    <string name="dauer_stunden">%1$d h %2$d min</string>
+    <string name="dauer_minuten">%1$d min</string>
+
+    <!-- Einstellungen -->
+    <string name="bundesland_titel">Bundesland für die Feiertage</string>
+    <string name="feiertage_quelle">Feiertage aus der OpenHolidays API
+        (openholidaysapi.org), Daten unter der Open Database License
+        (ODbL)</string>
+    <string name="fotogroesse_titel">Größe der Fotos</string>
+    <!-- Die längere Kante des abgelegten Fotos in Pixeln -->
+    <string name="foto_klein">Klein (%1$d Pixel)</string>
+    <string name="foto_mittel">Mittel (%1$d Pixel)</string>
+    <string name="foto_gross">Groß (%1$d Pixel)</string>
+
+    <!-- Bundesländer -->
+    <string name="land_bw">Baden-Württemberg</string>
+    <string name="land_by">Bayern</string>
+    <string name="land_be">Berlin</string>
+    <string name="land_bb">Brandenburg</string>
+    <string name="land_hb">Bremen</string>
+    <string name="land_hh">Hamburg</string>
+    <string name="land_he">Hessen</string>
+    <string name="land_mv">Mecklenburg-Vorpommern</string>
+    <string name="land_ni">Niedersachsen</string>
+    <string name="land_nw">Nordrhein-Westfalen</string>
+    <string name="land_rp">Rheinland-Pfalz</string>
+    <string name="land_sl">Saarland</string>
+    <string name="land_sn">Sachsen</string>
+    <string name="land_st">Sachsen-Anhalt</string>
+    <string name="land_sh">Schleswig-Holstein</string>
+    <string name="land_th">Thüringen</string>
+
+    <!-- Statistik -->
+    <string name="diese_woche">Diese Woche</string>
+    <string name="davon_wochenende">davon %1$s am Wochenende</string>
+    <string name="je_tag">Je Tag</string>
+    <string name="je_taetigkeit">Je Tätigkeit</string>
+    <string name="leer_woche">Diese Woche ist noch nichts
+        erfasst.</string>
+
+    <!-- Erinnerung -->
+    <string name="kanal_name">Erinnerungen</string>
+    <string name="kanal_beschreibung">Meldet sich, wenn eine Erfassung
+        lange läuft</string>
+    <string name="erinnerung_titel">Läuft noch: %1$s</string>
+    <string name="erinnerung_text">Seit %1$s.
+        Vergessen zu stoppen?</string>
+
+    <!-- Tagesbericht zum Teilen -->
+    <string name="bericht_titel">Zeiterfassung, %1$s</string>
+    <!-- Beginn, Ende, Tätigkeit und Dauer. Die Anführungszeichen
+        erhalten die zwei Leerzeichen, sonst fasst Android sie zu einem
+        zusammen -->
+    <string name="bericht_zeile">"%1$s bis %2$s  %3$s (%4$s)"</string>
+    <string name="bericht_gesamt">Gesamt: %1$s</string>
+</resources>

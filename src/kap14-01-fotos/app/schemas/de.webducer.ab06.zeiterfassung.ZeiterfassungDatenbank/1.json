@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "86c91926a29642f8a16b73c6d4b55173",
+    "entities": [
+      {
+        "tableName": "zeiteintrag",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`taetigkeit` TEXT NOT NULL, `von` TEXT NOT NULL, `bis` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "taetigkeit",
+            "columnName": "taetigkeit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "von",
+            "columnName": "von",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bis",
+            "columnName": "bis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '86c91926a29642f8a16b73c6d4b55173')"
+    ]
+  }
+}

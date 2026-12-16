@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Time Tracker</string>
+
+    <!-- Übersicht -->
+    <string name="heute">Today</string>
+    <string name="erfasst">%1$s tracked</string>
+    <string name="tag_waehlen">Choose day</string>
+    <string name="statistik">Statistics</string>
+    <string name="teilen">Share</string>
+    <string name="erfassung_frage">What are you working on?</string>
+    <string name="starten">Start</string>
+    <string name="stoppen">Stop</string>
+    <string name="ohne_titel">Untitled</string>
+    <string name="nachtragen_hinweis">Forgot to start? Add entry</string>
+    <string name="leer_heute">Nothing tracked yet.
+        Start your first activity above.</string>
+    <string name="leer_tag">Nothing tracked on this day.</string>
+    <string name="von_bis">%1$s to %2$s</string>
+    <string name="detail_platzhalter">Select an entry from the
+        list.</string>
+    <string name="einstellungen">Settings</string>
+    <string name="feiertage_fehler">Couldn’t load public
+        holidays.</string>
+    <string name="erneut_versuchen">Retry</string>
+
+    <!-- Detail und Formular -->
+    <string name="zurueck">Back</string>
+    <string name="bearbeiten">Edit</string>
+    <string name="loeschen">Delete</string>
+    <string name="loeschen_titel">Delete entry?</string>
+    <string name="loeschen_text">“%1$s” will be deleted
+        permanently.</string>
+    <string name="abbrechen">Cancel</string>
+    <string name="speichern">Save</string>
+    <string name="ok">OK</string>
+    <string name="bearbeiten_titel">Edit entry</string>
+    <string name="nachtragen_titel">Add entry</string>
+    <string name="taetigkeit">Activity</string>
+    <string name="taetigkeit_fehlt">What did you work on?</string>
+    <string name="datum">Date</string>
+    <string name="beginn">Start time</string>
+    <string name="ende">End time</string>
+    <string name="dauer">Duration</string>
+    <string name="dauer_folgetag">%1$s (until the next day)</string>
+    <string name="foto_zum_eintrag">Photo of the entry</string>
+    <string name="foto_zu">Photo for “%1$s”</string>
+    <string name="foto_aufnehmen">Take photo</string>
+    <string name="aus_der_galerie">From gallery</string>
+    <string name="foto_entfernen">Remove</string>
+
+    <!-- Dauer -->
+    <string name="dauer_stunden">%1$d h %2$d min</string>
+    <string name="dauer_minuten">%1$d min</string>
+
+    <!-- Einstellungen -->
+    <string name="bundesland_titel">State for public holidays</string>
+    <string name="feiertage_quelle">Public holidays from the OpenHolidays
+        API (openholidaysapi.org), data under the Open Database License
+        (ODbL)</string>
+    <string name="fotogroesse_titel">Photo size</string>
+    <string name="foto_klein">Small (%1$d pixels)</string>
+    <string name="foto_mittel">Medium (%1$d pixels)</string>
+    <string name="foto_gross">Large (%1$d pixels)</string>
+
+    <!-- Bundesländer -->
+    <string name="land_bw">Baden-Württemberg</string>
+    <string name="land_by">Bavaria</string>
+    <string name="land_be">Berlin</string>
+    <string name="land_bb">Brandenburg</string>
+    <string name="land_hb">Bremen</string>
+    <string name="land_hh">Hamburg</string>
+    <string name="land_he">Hesse</string>
+    <string name="land_mv">Mecklenburg-Western Pomerania</string>
+    <string name="land_ni">Lower Saxony</string>
+    <string name="land_nw">North Rhine-Westphalia</string>
+    <string name="land_rp">Rhineland-Palatinate</string>
+    <string name="land_sl">Saarland</string>
+    <string name="land_sn">Saxony</string>
+    <string name="land_st">Saxony-Anhalt</string>
+    <string name="land_sh">Schleswig-Holstein</string>
+    <string name="land_th">Thuringia</string>
+
+    <!-- Statistik -->
+    <string name="diese_woche">This week</string>
+    <string name="davon_wochenende">%1$s of it on the weekend</string>
+    <string name="je_tag">By day</string>
+    <string name="je_taetigkeit">By activity</string>
+    <string name="leer_woche">Nothing tracked this week yet.</string>
+
+    <!-- Erinnerung -->
+    <string name="kanal_name">Reminders</string>
+    <string name="kanal_beschreibung">Notifies you when tracking runs
+        for a long time</string>
+    <string name="erinnerung_titel">Still running: %1$s</string>
+    <string name="erinnerung_text">Since %1$s. Forgot to stop?</string>
+
+    <!-- Tagesbericht zum Teilen -->
+    <string name="bericht_titel">Time Tracker, %1$s</string>
+    <string name="bericht_zeile">"%1$s to %2$s  %3$s (%4$s)"</string>
+    <string name="bericht_gesamt">Total: %1$s</string>
+</resources>

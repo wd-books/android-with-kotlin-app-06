@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+
+# IntelliJ / Android Studio
+.idea/
+*.ipr
+*.iws
+
+# Keystores
+*.jks
+*.keystore
+
+# Freiwilliges
+*.apk
+*.ap_
+*.dex
+
+# Log
+*.log

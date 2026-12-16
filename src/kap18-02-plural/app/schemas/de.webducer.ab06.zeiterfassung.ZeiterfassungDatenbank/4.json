@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "c612bb49327c17951f7041f1cded46d5",
+    "entities": [
+      {
+        "tableName": "zeiteintrag",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`taetigkeit` TEXT NOT NULL, `von` TEXT NOT NULL, `bis` TEXT NOT NULL, `foto` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "taetigkeit",
+            "columnName": "taetigkeit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "von",
+            "columnName": "von",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bis",
+            "columnName": "bis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "foto",
+            "columnName": "foto",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "Feiertag",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`land` TEXT NOT NULL, `datum` TEXT NOT NULL, `name` TEXT NOT NULL, `sprache` TEXT NOT NULL DEFAULT 'DE', PRIMARY KEY(`land`, `datum`, `sprache`))",
+        "fields": [
+          {
+            "fieldPath": "land",
+            "columnName": "land",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "datum",
+            "columnName": "datum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sprache",
+            "columnName": "sprache",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'DE'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "land",
+            "datum",
+            "sprache"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c612bb49327c17951f7041f1cded46d5')"
+    ]
+  }
+}
